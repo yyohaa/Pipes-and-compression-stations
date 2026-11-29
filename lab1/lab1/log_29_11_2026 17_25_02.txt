@@ -1,0 +1,4 @@
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 0

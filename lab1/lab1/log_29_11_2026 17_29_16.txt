@@ -1,0 +1,62 @@
+please, choose: 1
+enter name: pipe1
+enter length (km): 1000
+enter diameter (mm): 5000
+is a pipe under repair (1-yes, 0-no): 1
+please, choose: 1
+enter name: pipe2
+enter length (km): 1000
+enter diameter (mm): 8000
+is a pipe under repair (1-yes, 0-no): 0
+please, choose: 2
+enter a name: cs1
+enter total number of workshops: 5
+enter working total of workshops: 5
+enter class: a
+please, choose: 6
+please, choose: 1
+please, choose: 2
+enter a name: data
+enter total number of workshops: 1
+enter working total of workshops: 1
+enter class: a
+please, choose: 6
+please, choose: 1
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 4
+please, choose: 1
+enter pipe id: 1
+please, choose: 1
+is pipe under repair? (1-yes, 0-no): 0
+please, choose: 0
+please, choose: 2
+enter pipe id: 2
+please, choose: 0
+please, choose: 3
+please, choose: 6
+please, choose: 1
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 5
+please, choose: 2
+enter CS ID to delete: 2
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 6
+please, choose: 1
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 5
+please, choose: 2
+enter CS ID to delete: 2
+please, choose: 6
+please, choose: 1
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 0

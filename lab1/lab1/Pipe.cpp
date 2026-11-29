@@ -16,30 +16,38 @@ void Pipe::view() const {
 
 void addPipe(Pipe& pipe) {
 	cout << "add a pipe\n";
-	pipe.name = inputString("enter name: ");
-	pipe.len = plusDouble("enter length (km): ");
-	pipe.d = plusInt("enter diameter (mm): ");
-	pipe.statePipe = inputInt("is a pipe under repair (1-yes, 0-no): ", 0, 1);
+	pipe.setName(inputString("enter name: "));
+	pipe.setLen(plusDouble("enter length (km): "));
+	pipe.setD(plusInt("enter diameter (mm): "));
+	pipe.setStatePipe(inputInt("is a pipe under repair (1-yes, 0-no): ", 0, 1));
 }
 
 void editPipe(Pipe& pipe) {
-	pipe.view();
-	bool newState = inputInt("is pipe under repair? (1-yes, 0-no): ", 0, 1);
-	if (newState != pipe.statePipe) {
-		pipe.statePipe = newState;
-		cout << "pipe changed\n";
-	}
-	else {
-		cout << "no changes were applied\n";
+	while (true) {
+		pipe.view();
+		cout << "\n1. Change repair status\n";
+		cout << "0. Back\n";
+		int act = inputInt("please, choose: ", 0, 1);
+		if (act == 0) return;
+		bool newState = inputInt(
+			"is pipe under repair? (1-yes, 0-no): ", 0, 1);
+		if (newState != pipe.getStatePipe()) {
+			pipe.setStatePipe(newState);
+			cout << "pipe changed\n";
+		}
+		else {
+			cout << "no changes were applied\n";
+		}
 	}
 }
 
 void addNewPipe(unordered_map<int, Pipe>& pipes, int& nextPipeId) {
-	Pipe pipe{};
-	addPipe(pipe);
-	pipe.id = nextPipeId++;
-	pipes[pipe.id]=pipe;
-	cout << "pipe added, ID:" << pipe.id << endl;
+	Pipe p;
+	addPipe(p);
+	p.setId(nextPipeId);
+	pipes[p.getId()] = p;
+	nextPipeId++;
+	cout << "pipe added, ID: " << p.getId() << endl;
 }
 
 void viewPipes(const unordered_map<int, Pipe>& pipes) {
@@ -59,12 +67,12 @@ void editSelectedPipe(unordered_map<int, Pipe>& pipes) {
 	}
 	viewPipes(pipes);
 	int id = plusInt("enter pipe id: ");
-	auto it = pipes.find(id);
-	if (it == pipes.end()) {
+
+	if (pipes.count(id) == 0) {
 		cout << "pipe not found\n";
 		return;
 	}
-	editPipe(it->second);
+	editPipe(pipes[id]);
 }
 
 void deleteSelectedPipe(unordered_map<int, Pipe>& pipes) {
@@ -84,7 +92,7 @@ void deleteSelectedPipe(unordered_map<int, Pipe>& pipes) {
 vector <int> findPipesByName(const unordered_map<int, Pipe>& pipes, string name) {
 	vector <int> found;
 	for (const auto& item : pipes) {
-		if (item.second.name == name) {
+		if (item.second.getName() == name) {
 			found.push_back(item.first);
 		}
 	}
@@ -94,7 +102,7 @@ vector <int> findPipesByName(const unordered_map<int, Pipe>& pipes, string name)
 vector <int> findPipesByState(const unordered_map<int, Pipe>& pipes, bool state) {
 	vector <int> found;
 	for (const auto& item : pipes) {
-		if (item.second.statePipe == state) {
+		if (item.second.getStatePipe() == state) {
 			found.push_back(item.first);
 		}
 	}
@@ -107,9 +115,8 @@ void viewFoundPipes(const unordered_map<int, Pipe>& pipes, const vector<int>& fo
 		return;
 	}
 	for (int id : found) {
-		auto it = pipes.find(id);
-		if (it != pipes.end()) {
-			it->second.view();
+		if (pipes.count(id) !=0) {
+			pipes.at(id).view();
 		}
 	}
 }
@@ -141,9 +148,8 @@ void editManyPipes(unordered_map<int, Pipe>& pipes, const vector<int>& ids) {
 	if (ids.empty()) return;
 	bool state = inputInt("new repair status (1-yes, 0-no): ", 0, 1);
 	for (int id : ids) {
-		auto it = pipes.find(id);
-		if (it != pipes.end()) {
-			it->second.statePipe = state;
+		if (pipes.count(id) != 0) {
+			pipes[id].setStatePipe(state);
 		}
 	}
 	cout << "pipes updated\n";
@@ -158,19 +164,33 @@ void deleteManyPipes(unordered_map<int, Pipe>& pipes, const vector<int>& ids) {
 }
 
 void batchPipeMenu(unordered_map<int, Pipe>& pipes, const vector<int>& found) {
-	cout << "\n1. Edit all found\n";
-	cout << "2. Edit selected\n";
-	cout << "3. Delete all found\n";
-	cout << "4. Delete selected\n";
-	cout << "0. Back\n";
-	int act = inputInt("choose: ", 0, 4);
-	if (act == 0) return;
-	vector<int> selected = found;
-	if (act == 2 || act == 4) {
-		selected = selectPipeIds(found);
+	while (true) {
+		vector<int> current;
+		for (int id : found) {
+			if (pipes.count(id) != 0) {
+				current.push_back(id);
+			}
+		}
+		if (current.empty()) {
+			cout << "no pipes left from search\n";
+			return;
+		}
+		cout << "\n1. Edit all found\n";
+		cout << "2. Edit selected\n";
+		cout << "3. Delete all found\n";
+		cout << "4. Delete selected\n";
+		cout << "0. Back\n";
+		int act = inputInt("choose: ", 0, 4);
+		if (act == 0) return;
+		vector<int> selected = found;
+		if (act == 2 || act == 4) {
+			selected = selectPipeIds(found);
+		}
+		if (act == 1 || act == 2) 
+			editManyPipes(pipes, selected);
+		else 
+			deleteManyPipes(pipes, selected);
 	}
-	if (act == 1 || act == 2) editManyPipes(pipes, selected);
-	else deleteManyPipes(pipes, selected);
 }
 
 void searchPipes(unordered_map<int, Pipe>& pipes) {
@@ -191,12 +211,15 @@ void searchPipes(unordered_map<int, Pipe>& pipes) {
 }
 
 void pipeMenu(unordered_map<int, Pipe>& pipes) {
-	cout << "\n1. edit a pipe\n";
-	cout << "\n2. delete a pipe\n";
-	cout << "\n3. search pipes\n";
-	cout << "\n4. back\n";
-	int act = inputInt("please, choose: ", 0, 3);
-	if (act == 1) editSelectedPipe(pipes);
-	if (act == 2) deleteSelectedPipe(pipes);
-	if (act == 3) searchPipes(pipes);
+	while (true) {
+		cout << "\n1. Edit a pipe\n";
+		cout << "2. Delete a pipe\n";
+		cout << "3. Search pipes\n";
+		cout << "0. Back\n";
+		int act = inputInt("please, choose: ", 0, 3);
+		if (act == 0) return;
+		if (act == 1) editSelectedPipe(pipes);
+		if (act == 2) deleteSelectedPipe(pipes);
+		if (act == 3) searchPipes(pipes);
+	}
 }

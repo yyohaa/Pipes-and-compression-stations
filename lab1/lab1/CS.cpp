@@ -4,8 +4,6 @@
 #include "Input.h"
 
 using namespace std;
-void addCS(CS& cs);
-int unusedPercent(const CS& cs);
 
 void CS::view() const {
 	cout << "\nCS\n";
@@ -13,24 +11,26 @@ void CS::view() const {
 	cout << "name: " << name << endl;
 	cout << "total of workshops: " << squant << endl;
 	cout << "total of working workshops: " << wsquant << endl;
-	cout << "calss: " << type << endl;
+	cout << "class: " << type << endl;
 }
 
 void addCS(CS& cs) {
 	cout << "add a compression station\n";
-	cs.name = inputString("enter a name: ");
-	cs.squant = plusInt("enter total number of workshops: ");
-	cs.wsquant = inputInt("enter working total of workshops: ", 0, cs.squant);
+	cs.setName(inputString("enter a name: "));
+	int total = plusInt("enter total number of workshops: ");
+	cs.setSquant(total);
+	cs.setWsquant(inputInt("enter working total of workshops: ", 0, total));
 	string className = inputString("enter class: ");
-	cs.type = className[0];
+	cs.setType(className[0]);
 }
 
 void addNewCS(unordered_map<int,CS>& stations, int& nextId) {
 	CS cs{};
 	addCS(cs);
-	cs.id = nextId++;
-	stations[cs.id]=cs;
-	cout << "CS added, ID:" << cs.id << endl;
+	cs.setId(nextId);
+	stations[cs.getId()] = cs;
+	nextId++;
+	cout << "CS added, ID: " << cs.getId() << endl;
 }
 
 void viewStations(const unordered_map<int, CS>& stations) {
@@ -49,18 +49,22 @@ void editCS(CS& cs) {
 	cout << "2.stop workshop\n";
 	int act = inputInt("please, choose: ", 1, 2);
 	if (act == 1) {
-		if (cs.wsquant < cs.squant) {
-			cs.wsquant++;
+		if (cs.getWsquant() < cs.getSquant()) {
+			cs.setWsquant(cs.getWsquant() + 1);
 			cout << "workshop started\n";
 		}
-		else cout << "all workshops are already working\n";
+		else {
+			cout << "all workshops are already working\n";
+		}
 	}
 	else {
-		if (cs.wsquant > 0) {
-			cs.wsquant--;
+		if (cs.getWsquant() > 0) {
+			cs.setWsquant(cs.getWsquant() - 1);
 			cout << "workshop stopped\n";
 		}
-		else cout << "there are no working workshops\n";
+		else {
+			cout << "there are no working workshops\n";
+		}
 	}
 }
 
@@ -71,12 +75,12 @@ void editSelectedCS(unordered_map<int,CS>& stations) {
 	}
 	viewStations(stations);
 	int id = plusInt("enter CS ID: ");
-	auto it = stations.find(id);
-	if (it == stations.end()) {
+	
+	if (stations.count(id) == 0) {
 		cout << "CS not found\n";
 		return;
 	}
-	editCS(it -> second);
+	editCS(stations[id]);
 }
 
 void deleteSelectedCS(unordered_map<int, CS>& stations) {
@@ -86,7 +90,7 @@ void deleteSelectedCS(unordered_map<int, CS>& stations) {
 	}
 	viewStations(stations);
 	int id = plusInt("enter CS ID to delete: ");
-	if (stations.find(id) == stations.end()) {
+	if (stations.count(id) == 0) {
 		cout << "CS not found\n";
 		return;
 	}
@@ -99,7 +103,7 @@ void findStationsByName(const unordered_map<int, CS>& stations) {
 	int found = 0;
 	for (const auto& item : stations) {
 		const CS& cs = item.second;
-		if (cs.name == name) {
+		if (cs.getName() == name) {
 			cs.view();
 			found++;
 		}
@@ -108,8 +112,8 @@ void findStationsByName(const unordered_map<int, CS>& stations) {
 }
 
 int unusedPercent(const CS& cs) {
-	if (cs.squant == 0) return 0;
-	return (cs.squant - cs.wsquant) * 100 / cs.squant;
+	if (cs.getSquant() == 0) return 0;
+	return (cs.getSquant() - cs.getWsquant()) * 100 / cs.getSquant();
 }
 
 void findStationsByPercent(const unordered_map<int, CS>& stations) {

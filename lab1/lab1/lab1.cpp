@@ -7,34 +7,22 @@
 #include "CS.h"
 #include "Input.h"
 #include "FileO.h"
-#include "Utils.h"
+#include <chrono>
+#include <format>
 
 using namespace std;
+using namespace chrono;
 
-int main(int argc, char* argv[])
+int main()
 {
-    ifstream replayFile;
-    ofstream logFile;
-
+    string time = format("{:%d_%m_%Y %H_%M_%OS}", system_clock::now());
+    ofstream logfile("log_" + time + ".txt");
     redirect_output_wrapper cerr_out(cerr);
-    streambuf* oldCin = nullptr;
 
-    if (argc > 1) {
-        replayFile.open(argv[1]);
-        if (!replayFile) {
-            cout << "replay file not found\n";
-            return 1;
-        }
-        oldCin = cin.rdbuf(replayFile.rdbuf());
-    }
-    else {
-        logFile.open("session.log");
-        if (!logFile) {
-            cout << "log file error\n";
-            return 1;
-        }
-        cerr_out.redirect(logFile);
-    }
+    if (logfile)
+        cerr_out.redirect(logfile);
+    else
+        cout << "log file error\n";
 
     unordered_map<int, Pipe> pipes;
     unordered_map<int, CS> stations;
@@ -42,7 +30,7 @@ int main(int argc, char* argv[])
     int nextPipeId = 1;
     int nextCSId = 1;
     int mem;
-    for (;;) {
+    while (true) {
         cout << "\n\nHello, user<3! please, choose: " << endl;
         cout << "1. Add a pipe" << endl;
         cout << "2. Add a compression station (CS)" << endl;
@@ -75,13 +63,7 @@ int main(int argc, char* argv[])
             fileMenu(pipes, stations, nextPipeId, nextCSId);
             break;
         case 0:
-            if (oldCin != nullptr) {
-                cin.rdbuf(oldCin);
-            }
             return 0;
-        default:
-            cout << "sorry((( wrong input(((\n" << endl;
-            break;
         }
     }
 }
