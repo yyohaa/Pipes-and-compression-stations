@@ -122,6 +122,7 @@ void viewFoundPipes(const unordered_map<int, Pipe>& pipes, const vector<int>& fo
 	}
 }
 
+
 bool hasId(const unordered_map<int, bool>& ids, int id) {
 	return ids.count(id) != 0;
 }
