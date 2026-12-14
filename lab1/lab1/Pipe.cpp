@@ -89,25 +89,26 @@ void deleteSelectedPipe(unordered_map<int, Pipe>& pipes) {
 	cout << "pipe deleted\n";
 }
 
-vector <int> findPipesByName(const unordered_map<int, Pipe>& pipes, string name) {
+template <typename T>
+using Filter = bool(*)(const Pipe& pipe, T param);
+
+bool checkName(const Pipe& pipe, string name) {
+	return pipe.getName() == name;
+}
+bool checkState(const Pipe& pipe, bool state) {
+	return pipe.getStatePipe() == state;
+}
+
+template <typename T>
+vector <int> findPipes(const unordered_map<int, Pipe>& pipes, Filter<T> f, T param) {
 	vector <int> found;
 	for (const auto& item : pipes) {
-		if (item.second.getName() == name) {
+		if (f(item.second, param))
 			found.push_back(item.first);
-		}
 	}
 	return found;
 }
 
-vector <int> findPipesByState(const unordered_map<int, Pipe>& pipes, bool state) {
-	vector <int> found;
-	for (const auto& item : pipes) {
-		if (item.second.getStatePipe() == state) {
-			found.push_back(item.first);
-		}
-	}
-	return found;
-}
 
 void viewFoundPipes(const unordered_map<int, Pipe>& pipes, const vector<int>& found) {
 	if (found.empty()) {
@@ -121,24 +122,24 @@ void viewFoundPipes(const unordered_map<int, Pipe>& pipes, const vector<int>& fo
 	}
 }
 
-bool hasId(const vector<int>& ids, int id) {
-	for (int number : ids) {
-		if (number == id) {
-			return true;
-		}
-	}
-	return false;
+bool hasId(const unordered_map<int, bool>& ids, int id) {
+	return ids.count(id) != 0;
 }
 
 vector<int> selectPipeIds(const vector<int>& found) {
 	vector<int> selected;
+	unordered_map<int, bool> ids;
+	for (int id : found)
+		ids[id] = false;
+
 	int count = inputInt("how many pipes? (0-cancel): ", 0, (int)found.size());
 	while ((int)selected.size() < count) {
 		int id = plusInt("enter ID from results: ");
-		if (!hasId(found, id) || hasId(selected, id)) {
+		if (!hasId(ids, id) || ids[id]) {
 			cout << "wrong ID\n";
 			continue;
 		}
+		ids[id] = true;
 		selected.push_back(id);
 	}
 	return selected;
@@ -202,10 +203,14 @@ void searchPipes(unordered_map<int, Pipe>& pipes) {
 	cout << "2. Search by repair\n";
 	int filter = inputInt("choose filter: ", 1, 2);
 	vector<int> found;
-	if (filter == 1)
-		found = findPipesByName(pipes, inputString("enter name: "));
-	else
-		found = findPipesByState(pipes, inputInt("in repair (1/0): ", 0, 1));
+	if (filter == 1) {
+		string name = inputString("enter name: ");
+		found = findPipes(pipes, checkName, name);
+	}
+	else {
+		bool state = inputInt("in repair (1/0): ", 0, 1);
+		found = findPipes(pipes, checkState, state);
+	}
 	viewFoundPipes(pipes, found);
 	if (!found.empty()) batchPipeMenu(pipes, found);
 }

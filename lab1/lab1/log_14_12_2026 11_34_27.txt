@@ -1,0 +1,18 @@
+please, choose: 4
+please, choose: 0
+please, choose: 1нрепкау
+enter name: нрепкау
+enter length (km): 4851
+enter diameter (mm): 85
+is a pipe under repair (1-yes, 0-no): 1
+please, choose: 2
+enter a name: лгшонрепк
+enter total number of workshops: 541
+enter working total of workshops: 45
+enter class: а
+please, choose: 4
+please, choose: 1
+enter pipe id: 1
+please, choose: 0
+please, choose: 0
+please, choose: 0

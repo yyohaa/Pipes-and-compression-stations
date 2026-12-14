@@ -1,0 +1,19 @@
+please, choose: 1
+enter name: htgrfedw
+enter length (km): 48651
+enter diameter (mm): 45
+is a pipe under repair (1-yes, 0-no): 1
+please, choose: 2
+enter a name: munybtvrfde
+enter total number of workshops: 56
+enter working total of workshops: 5
+enter class: g
+please, choose: 3
+please, choose: 6
+please, choose: 1
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 4
+please, choose: 0
+please, choose: 0
