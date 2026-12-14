@@ -164,14 +164,45 @@ void Load(unordered_map<int, Pipe>& pipes, unordered_map<int,
     unordered_map<int, Pipe> newPipes;
     unordered_map<int, CS> newStations;
     
-    string label;
-	int count, maxPipeId, maxCSId;
+    pipes.clear();
+    stations.clear();
 
-    pipes = newPipes;
-    stations = newStations;
-    nextPipeId = maxPipeId + 1;
-    nextCSId = maxCSId + 1;
-    cout << "\ndata was loaded\n";
+    string label;
+    int count = 0;
+
+    file >> label >> count >> nextPipeId;
+    nextPipeId++;
+
+    for (int i = 0; i < count; i++) {
+        Pipe pipe;
+        if (!loadPipe(file, pipe)) {
+            cout << "pipe loading error\n";
+            return;
+        }
+        pipes[pipe.getId()] = pipe;
+    }
+
+    file >> label >> count >> nextCSId;
+    nextCSId++;
+
+    for (int i = 0; i < count; i++) {
+        CS cs;
+        if (!loadCS(file, cs)) {
+            cout << "CS loading error\n";
+            return;
+        }
+        stations[cs.getId()] = cs;
+    }
+
+    if (!file) {
+        cout << "file data error\n";
+        return;
+    }
+
+    cout << "data was loaded\n";
+
+    viewPipes(pipes);
+    viewStations(stations);
 }
 
 void fileMenu(unordered_map<int, Pipe>& pipes, unordered_map<int, 

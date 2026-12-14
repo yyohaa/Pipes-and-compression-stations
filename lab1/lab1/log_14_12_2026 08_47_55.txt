@@ -1,0 +1,46 @@
+please, choose: 1
+enter name: pip1
+enter length (km): 5000
+enter diameter (mm): 1000
+is a pipe under repair (1-yes, 0-no): 1
+please, choose: 2
+enter a name: gfds
+enter total number of workshops: 845
+enter working total of workshops: 45
+enter class: d
+please, choose: 3
+please, choose: 4
+please, choose: 1
+enter pipe id: 1
+please, choose: 1
+is pipe under repair? (1-yes, 0-no): 0
+please, choose: 0
+please, choose: 0
+please, choose: 5
+please, choose: 1
+enter CS ID: 1
+please, choose: 2
+please, choose: 3
+please, choose: 6
+please, choose: 1
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 3
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 1
+enter name: yhgs
+enter length (km): 4512
+enter diameter (mm): 845
+is a pipe under repair (1-yes, 0-no): 0
+please, choose: 6
+please, choose: 1
+please, choose: 6
+please, choose: 2
+please, choose: 3
+please, choose: 0
