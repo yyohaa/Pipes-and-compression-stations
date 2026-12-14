@@ -31,7 +31,6 @@ void Save(const unordered_map<int, Pipe>& pipes,
         cout << "\nfile error\n"; 
         return; 
     }
-
     file << "PIPES\n" << pipes.size() << '\n';
     file << nextPipeId - 1 << '\n';
     for (const auto& item : pipes) savePipe(item.second, file);
@@ -167,32 +166,6 @@ void Load(unordered_map<int, Pipe>& pipes, unordered_map<int,
     
     string label;
 	int count, maxPipeId, maxCSId;
-
-    if (!(file >> label >> count >> maxPipeId) || label != "PIPES" || count < 0 || maxPipeId<0 ) {
-        cout << "\nfile data error\n";
-        return;
-    }
-	for (int i = 0; i < count; i++) {
-		Pipe pipe;
-		if (!loadPipe(file, pipe) || pipe.getId() > maxPipeId || newPipes.count(pipe.getId()) !=0) {
-			cout << "\nfile data error\n";
-			return;
-		}
-		newPipes[pipe.getId()] = pipe;
-	}
-
-    if (!(file >> label >> count >> maxCSId) || label != "CS" || count < 0 || maxCSId < 0) {
-        cout << "\nfile data error\n";
-        return;
-    }
-    for (int i = 0; i < count; i++) {
-        CS cs;
-        if (!loadCS(file, cs) || cs.getId() > maxCSId || newStations.count(cs.getId()) != 0) {
-            cout << "\nfile data error\n";
-            return;
-        }
-        newStations[cs.getId()] = cs;
-    }
 
     pipes = newPipes;
     stations = newStations;
