@@ -1,0 +1,56 @@
+please, choose: 3
+please, choose: 1
+choose diameter: 1
+enter name: f
+enter length (km): 46532
+under repair (1/0): 0
+please, choose: 3
+please, choose: 1
+choose diameter: 0
+enter name: ff
+enter length (km): 5412
+under repair (1/0): 0
+please, choose: 3
+please, choose: 2
+enter a name:  
+enter total number of workshops: 5
+enter working total of workshops: 5
+enter class: ä
+please, choose: 2
+enter a name:  
+enter total number of workshops: 5
+enter working total of workshops: 5
+enter class: ä
+please, choose: 7
+enter input CS ID: 1
+enter output CS ID: 2
+choose diameter: 2
+enter name:  
+enter length (km): 8465
+please, choose: 3
+please, choose: 8
+enter pipe ID: 1
+please, choose: 3
+please, choose: 9
+please, choose: 7
+enter input CS ID: 1
+enter output CS ID: 2
+choose diameter: 1
+please, choose: 9
+please, choose: 8
+enter pipe ID: 1
+please, choose: 8
+enter pipe ID: 3
+please, choose: 9
+please, choose: 9
+please, choose: 7
+enter input CS ID: 2
+enter output CS ID: 3
+please, choose: 7
+enter input CS ID: 1
+enter output CS ID: 2
+choose diameter: 3
+enter name:  
+enter length (km): 1400
+please, choose: 9
+please, choose: 0

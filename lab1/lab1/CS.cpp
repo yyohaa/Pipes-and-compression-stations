@@ -68,22 +68,44 @@ void editCS(CS& cs) {
 	}
 }
 
-void editSelectedCS(unordered_map<int,CS>& stations) {
+bool hasConnections(const unordered_map<int, Pipe>& pipes, int id) {
+	for (const auto& item : pipes) {
+		if (item.second.getFrom() == id ||
+			item.second.getTo() == id)
+			return true;
+	}
+	return false;
+}
+
+void disconnectStation(unordered_map<int, Pipe>& pipes, int id) {
+	for (auto& item : pipes) {
+		Pipe& p = item.second;
+		if (p.getFrom() == id || p.getTo() == id) {
+			p.setFrom(0);
+			p.setTo(0);
+		}
+	}
+}
+
+void editSelectedCS(unordered_map<int,CS>& stations, unordered_map<int, Pipe>& pipes) {
+	viewStations(stations);
+	int id = plusInt("enter CS ID: ");
+	
 	if (stations.empty()) {
 		cout << "no stations added\n";
 		return;
 	}
-	viewStations(stations);
-	int id = plusInt("enter CS ID: ");
-	
-	if (stations.count(id) == 0) {
-		cout << "CS not found\n";
-		return;
+	if (hasConnections(pipes, id)) {
+		cout << "CS is connected. Disconnect and delete?\n";
+		if (inputInt("1-yes, 0-no: ", 0, 1) == 0) return;
+		disconnectStation(pipes, id);
 	}
-	editCS(stations[id]);
+
+	stations.erase(id);
+	cout << "CS deleted\n";
 }
 
-void deleteSelectedCS(unordered_map<int, CS>& stations) {
+void deleteSelectedCS(unordered_map<int, CS>& stations, unordered_map<int, Pipe>& pipes) {
 	if (stations.empty()) {
 		cout << "no stations added\n";
 		return;
@@ -142,13 +164,13 @@ void searchStations(const unordered_map<int, CS>& stations) {
 	else findStationsByPercent(stations);
 }
 
-void stationMenu(unordered_map<int, CS>& stations) {
+void stationMenu(unordered_map<int, CS>& stations, unordered_map<int, Pipe>& pipes) {
 	cout << "\n1. Edit a CS\n";
 	cout << "2. Delete a CS\n";
 	cout << "3. search stations\n";
 	cout << "0. Back\n";
 	int act = inputInt("please, choose: ", 0, 3);
-	if (act == 1) editSelectedCS(stations);
-	if (act == 2) deleteSelectedCS(stations);
+	if (act == 1) editSelectedCS(stations, pipes);
+	if (act == 2) deleteSelectedCS(stations, pipes);	
 	if (act == 3) searchStations(stations);
 }

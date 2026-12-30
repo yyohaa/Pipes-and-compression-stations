@@ -1,0 +1,22 @@
+please, choose: 1
+enter name: htgrf
+enter length (km): 845
+choose diameter: 2
+under repair (1/0): 0
+please, choose: 1
+enter name: jyuhgtrfe
+enter length (km): 84512
+choose diameter: 3
+under repair (1/0): 0
+please, choose: 2
+enter a name: juhygtrf
+enter total number of workshops: 5
+enter working total of workshops: 5
+enter class: a
+please, choose: 2
+enter a name: uyjgtrfed
+enter total number of workshops: 5
+enter working total of workshops: 5
+enter class: a
+please, choose: 10
+please, choose: 0

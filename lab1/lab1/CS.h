@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <unordered_map>
+#include "Pipe.h"
 
 class CS {
     int id = 0;
@@ -25,4 +26,4 @@ public:
 
 void addNewCS(std::unordered_map<int, CS>& stations, int& nextId);
 void viewStations(const std::unordered_map<int, CS>& stations);
-void stationMenu(std::unordered_map<int, CS>& stations);
+void stationMenu(std::unordered_map<int, CS>& stations, std::unordered_map<int, Pipe>& pipes);

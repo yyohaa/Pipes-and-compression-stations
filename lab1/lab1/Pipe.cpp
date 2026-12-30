@@ -14,12 +14,30 @@ void Pipe::view() const {
 	cout << "under repair? - " << (statePipe ? "yes" : "no") << endl;
 }
 
-void addPipe(Pipe& pipe) {
-	cout << "add a pipe\n";
+int inputDiameter() {
+	cout << "1. 500 mm\n";
+	cout << "2. 700 mm\n";
+	cout << "3. 1000 mm\n";
+	cout << "4. 1400 mm\n";
+	cout << "0. back\n";
+	int act = inputInt("choose diameter: ", 0, 4);
+	if (act == 0) return 0;
+	int diameters[] = { 500, 700, 1000, 1400 };
+	return diameters[act];
+}
+
+bool addPipe(Pipe& pipe, int diameter) {
+	
+
 	pipe.setName(inputString("enter name: "));
 	pipe.setLen(plusDouble("enter length (km): "));
-	pipe.setD(plusInt("enter diameter (mm): "));
-	pipe.setStatePipe(inputInt("is a pipe under repair (1-yes, 0-no): ", 0, 1));
+	int d = diameter == 0 ? inputDiameter() : diameter;
+	if (d == 0) return false;
+	pipe.setD(d);
+	pipe.setStatePipe(diameter == 0 ?
+		inputInt("under repair (1/0): ", 0, 1) : false);
+
+	return true;
 }
 
 void editPipe(Pipe& pipe) {
@@ -41,11 +59,11 @@ void editPipe(Pipe& pipe) {
 	}
 }
 
-void addNewPipe(unordered_map<int, Pipe>& pipes, int& nextPipeId) {
+void addNewPipe(unordered_map<int, Pipe>& pipes, int& nextPipeId, int diameter) {
 	Pipe p;
-	addPipe(p);
+	if (!addPipe(p, diameter)) return;
 	p.setId(nextPipeId);
-	pipes[p.getId()] = p;
+	pipes[nextPipeId] = p;
 	nextPipeId++;
 	cout << "pipe added, ID: " << p.getId() << endl;
 }
@@ -82,10 +100,15 @@ void deleteSelectedPipe(unordered_map<int, Pipe>& pipes) {
 	}
 	viewPipes(pipes);
 	int id = plusInt("enter pipe id: ");
-	if (pipes.erase(id) == 0) {
+	if (!pipes.count(id)) {
 		cout << "pipe not found\n";
 		return;
 	}
+	if (pipes[id].getFrom() != 0) {
+		cout << "disconnect pipe first\n";
+		return;
+	}
+	pipes.erase(id);
 	cout << "pipe deleted\n";
 }
 
@@ -159,6 +182,12 @@ void editManyPipes(unordered_map<int, Pipe>& pipes, const vector<int>& ids) {
 
 void deleteManyPipes(unordered_map<int, Pipe>& pipes, const vector<int>& ids) {
 	if (ids.empty()) return;
+	for (int id : ids) {
+		if (pipes.count(id) && pipes.at(id).getFrom() != 0) {
+			cout << "disconnect pipes first\n";
+			return;
+		}
+	}
 	for (int id : ids) {
 		pipes.erase(id);
 	}

@@ -1,0 +1,26 @@
+please, choose: 2
+enter a name: daz1
+enter total number of workshops: 5
+enter working total of workshops: 5
+enter class: a
+please, choose: 2
+enter a name: gaz2
+enter total number of workshops: 5
+enter working total of workshops: 5
+enter class: a
+please, choose: 7
+enter input CS ID: 1
+enter output CS ID: 2
+choose diameter: 1
+enter name: first
+enter length (km): 50000
+please, choose: 1
+enter name: f
+enter length (km): 4554
+choose diameter: 1
+is a pipe under repair (1-yes, 0-no): 0
+please, choose: 7
+enter input CS ID: 1
+enter output CS ID: 2
+choose diameter: 1
+please, choose: 0

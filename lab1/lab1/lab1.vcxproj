@@ -127,6 +127,7 @@
   <ItemGroup>
     <ClCompile Include="CS.cpp" />
     <ClCompile Include="FileO.cpp" />
+    <ClCompile Include="GS.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="lab1.cpp" />
     <ClCompile Include="Pipe.cpp" />
@@ -134,6 +135,7 @@
   <ItemGroup>
     <ClInclude Include="CS.h" />
     <ClInclude Include="FileO.h" />
+    <ClInclude Include="GS.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="Pipe.h" />
   </ItemGroup>

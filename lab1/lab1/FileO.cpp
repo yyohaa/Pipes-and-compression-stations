@@ -14,6 +14,8 @@ void savePipe(const Pipe& pipe, ofstream& file) {
     file << pipe.getLen() << '\n';
     file << pipe.getD() << '\n';
     file << pipe.getStatePipe() << '\n';
+    file << pipe.getFrom() << '\n';
+    file << pipe.getTo() << '\n';
 }
 
 void saveCS(const CS& cs, ofstream& file) {
